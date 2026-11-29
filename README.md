@@ -10,7 +10,7 @@ Progetto completo in Python 3.15 e Jupyter Notebook per:
 
 
 Il Dataset Parquet è stato scaricato da https://huggingface.co/datasets/albertobarnabo/synthetic-receipts-ocr
-Occorre estrarre con un tool SQL un subset di record per diminuire la quantità di dati, quindi il peso del file (circa 3 GB) e lavorare con 200 esempi e rendere il notebook eseguibile in tempi accettabili.
+Occorre estrarre con un tool SQL un subset di record per diminuire la quantità di dati, quindi il peso del file (circa 3 GB) e lavorare con 100 esempi e rendere il notebook eseguibile in tempi accettabili.
 
 ---
 
@@ -52,7 +52,7 @@ Python 3.15 utilizza **`pytesseract`**, che si appoggia al motore nativo **Tesse
 
 ## 2. Installazione delle librerie Python (Python 3.15)
 
-### Creazione ambiente virtuale
+### Creazione ambiente virtuale se necessario
 ```bash
 python -m venv .venv
 
@@ -70,7 +70,7 @@ pip install -r requirements.txt
 
 ## 3. Utilizzo
 
-1. Posiziona il tuo file `.parquet` nella cartella del progetto (o imposta il percorso corretto nella **Cella 2** del notebook `analisi_scontrini_ocr.ipynb`).
+1. Posiziona il tuo file `dataset_scontrini.parquet` nella cartella del progetto (o imposta il percorso corretto nella **Cella 2** del notebook `analisi_scontrini_ocr.ipynb`).
 2. Avvia Jupyter:
    ```bash
    jupyter notebook analisi_scontrini_ocr.ipynb
@@ -90,8 +90,12 @@ pip install -r requirements.txt
   * `totale_scontrino`
 * metriche di vlautazione per la qualità delle immagini elaborate in confronto alle immagini ottimizzate presenti nel datset originale  
 
-### Come viene rilevato il negozio
+### Come vengono rilevati i dati
 La funzione `estrai_negozio()` analizza le righe dell'intestazione superiore dello scontrino cercando in ordine di priorità:
-1. Ragioni sociali esplicite (`S.R.L.`, `SRL`, `S.P.A.`, `SPA`, `S.N.C.`, `S.A.S.`, `COOP`).
+1. Ragioni sociali esplicite (`S.R.L.`, `SRL`, `S.P.A.`, `SPA`, `S.N.C.`, `S.A.S.`, `COOP` ed equivalenti in inglese).
 2. Insegne commerciali note (es. *Conad, Esselunga, Lidl, Carrefour, Eurospin, Aldi, Pam, Despar, Penny, MD, Tigotà, Farmacia, Bar, Ristorante, Pizzeria* ed equivalenti in inglese).
 3. La prima riga utile dell'intestazione escludendo diciture fiscali standard (*Documento Commerciale*, *Benvenuti*, *Via/Piazza*, *P.IVA*, *C.F.*, *Tel.*).
+4. Per la data viene effettuato un parsing del formato per includere i formati ita - UK - US con tutte le tipologie di separatori ( : - / | ecc.)
+5. Per il totale viene ricercato ed escluso il simbolo della valuta ( € $ £ )
+
+
