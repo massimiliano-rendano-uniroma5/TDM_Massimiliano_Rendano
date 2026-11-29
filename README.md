@@ -4,7 +4,7 @@ Progetto completo in Python 3.15 e Jupyter Notebook per:
 1. Leggere una raccolta di foto di scontrini direttamente da un file **`dataset_scontrini.parquet`**.
 2. Rilevare automaticamente i bordi di ciascuno scontrino e **raddrizzarlo prospetticamente** con OpenCV.
 3. Salvare una copia migliorata ed elaborata di ogni scontrino.
-4. Estrarre tramite **Tesseract OCR (`pytesseract`)** i campi **negozio**, **data**, **elenco prodotti**, **prezzo unitario** e **totale scontrino**, esportando il tutto in un file **CSV**
+4. Estrarre tramite **Tesseract OCR (`pytesseract`)** i campi **negozio**, **data**, **elenco prodotti** e **totale scontrino**, esportando il tutto in un file **CSV**
 5. Mostrare alcuni campioni delgli scontrini elaborati
 6. Valutare con la metrica 
 
