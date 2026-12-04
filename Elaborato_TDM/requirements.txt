@@ -1,0 +1,25 @@
+# Dipendenze Python per la pipeline OCR scontrini
+opencv-python>=4.8.0
+numpy>=1.24.0
+pandas>=2.0.0
+pytesseract>=0.3.10
+matplotlib>=3.7.0
+pyarrow>=14.0.0
+
+# ---------------------------------------------------------------------------
+# NOTA DI SISTEMA (NON installabile via pip):
+# È necessario installare l'eseguibile Tesseract OCR e i pacchetti lingua
+# per italiano (ita), inglese (eng), francese (fra) e tedesco (deu):
+#
+# - Ubuntu / Debian / Colab:
+#     sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-ita tesseract-ocr-eng tesseract-ocr-fra tesseract-ocr-deu
+#
+# - macOS (Homebrew):
+#     brew install tesseract tesseract-lang
+#
+# - Windows:
+#     Scaricare l'installer UB-Mannheim e selezionare Italian, English,
+#     French e German durante l'installazione (oppure copiare i file
+#     ita.traineddata, eng.traineddata, fra.traineddata e deu.traineddata
+#     nella cartella tessdata).
+# ---------------------------------------------------------------------------
